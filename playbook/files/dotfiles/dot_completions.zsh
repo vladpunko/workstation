@@ -1,8 +1,8 @@
 # Load default completions.
 autoload -Uz compinit
 
-# Keep the completion cache in a predictable location under
-# `${XDG_CACHE_HOME}/zsh`.
+# Keep `${XDG_CACHE_HOME}/zsh` as the predictable location for completion
+# cache files.
 command mkdir -p -- "${XDG_CACHE_HOME}/zsh"
 
 # Caching autocompletion.

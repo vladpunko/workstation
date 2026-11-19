@@ -1,76 +1,61 @@
-# Make the current file executable with a short `chmod +x` shortcut.
+# Save keystrokes when making scripts executable.
 alias -- +x='chmod +x'
 
-# Remove Python bytecode files and `__pycache__` directories from the current
-# working tree.
+# Keep generated Python caches from cluttering the working tree.
 alias pyclean='find "${PWD}" \( -name "*.py[cod]" -o -name "__pycache__" \) -exec rm -f -r {} +'
 
-# Start `IPython` explicitly through `python3` so it follows the active Python
-# environment on this machine.
+# Keep IPython on the interpreter selected by the active Python environment.
 alias ipython='python3 -c "import IPython; IPython.terminal.ipapp.launch_new_instance()"'
 
-# Force `pyenv` builds to use `clang`, which matches the macOS toolchain on
-# this workstation.
+# Avoid toolchain mismatches by using the macOS compiler for `pyenv` builds.
 alias pyenv='env CC=clang pyenv'
 
-# Route bare `python` calls to `python3`.
 alias python='python3'
 
-# Move one directory up.
+# Reduce keystrokes when navigating through nested directories.
 alias ..='cd ..'
-
-# Move two directories up.
 alias ...='cd ../..'
-
-# Move three directories up.
 alias ....='cd ../../..'
-
-# Move four directories up.
 alias .....='cd ../../../..'
 
-# Jump back to the previous working directory.
+# Return to the previous directory without retyping its path.
 alias -- -='cd -'
 
-# Protect `rm` with interactive prompts and disable zsh spell correction for
-# destructive deletions.
+# Reduce accidental recursive deletions with confirmation and disabled correction.
 alias rm='nocorrect rm -I -R'
 
-# Use colored `ls` output with the macOS `-G` flag.
+# Make file types easier to distinguish in directory listings.
 alias ls='ls -G'
 
-# Show all files, including dotfiles, with detailed colored `ls` output.
+# Avoid missing hidden files or metadata during directory checks.
 alias la='ls -A -F -G -h -l'
 
-# Keep `grep` output colorized when matches are printed.
+# Find relevant matches faster in command output.
 alias grep='grep --color=auto'
 
-# Attach to an existing `tmux` session or create a new one when none exists.
+# Keep running terminal work available after reconnecting to tmux sessions.
 alias tm='tmux attach || tmux new-session'
 
-# Start the preferred `mc` file manager with the local color and mouse
-# settings.
+# Avoid mouse capture and keep Midnight Commander readable in the terminal.
 alias mc='mc --color --nomouse --skin=modarin256'
 
-# Start `htop` with the preferred sorting and mouse behavior for this
-# workstation.
+# Find memory pressure without spending extra resources on frequent refreshes.
 alias htop='htop --no-mouse --delay=10 --sort-key=PERCENT_MEM'
 
-# Clear the visible terminal buffer and reset the current screen.
+# Avoid confusing new output with stale terminal contents.
 alias dropout='printf "\\033c\\033[3J"'
 
-# Print each `PATH` entry on its own line for easier inspection.
+# Find `PATH` problems before they affect command lookup.
 alias paths='print -l -- ${(s/:/)PATH}'
 
-# Fetch the current public IP address with a quiet but failure-aware `curl`
-# invocation.
+# Verify the external address when diagnosing network connectivity.
 alias myip='curl --disable --fail --silent --show-error https://checkip.amazonaws.com'
 
-# Strip trailing newlines from stdin and copy the result to the macOS
-# clipboard.
+# Avoid newline-sensitive clipboard failures by copying a single-line value.
 alias copyline='tr -d "\\n" | pbcopy'
 
-# Reset the current terminal session.
+# Restore a usable terminal after a program leaves its display or input mode altered.
 alias r='reset'
 
-# Copy a compact timestamp like `YYYYMMDDHHMM` to the clipboard.
+# Add sortable timestamps to notes and filenames without manual formatting.
 alias zetid='date "+%Y%m%d%H%M" | tr -d "\\n" | pbcopy'

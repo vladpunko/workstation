@@ -11,6 +11,6 @@ def _disable_history_file(*_args, **_kwargs):
     return None
 
 
-# `readline` still tries to flush history at interpreter shutdown, so replace
-# that hook explicitly after disabling the history file locations.
+# The history flush hook in `readline` still runs at interpreter shutdown, so
+# replace it explicitly after disabling the history file locations.
 readline.write_history_file = _disable_history_file
