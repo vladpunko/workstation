@@ -1,12 +1,12 @@
-# The system zsh configuration is loaded before this file.
+# Let this configuration override settings loaded by system zsh files.
 
-# Desktop terminals may start interactive shells without a login.
+# Restore login environment for desktop terminals that start non-login shells.
 if [[ ! -o login ]]
 then
   source "${HOME}/.zprofile"
 fi
 
-# Set a restrictive umask to ensure maximum security for data.
+# Prevent other users from reading newly created files.
 umask 077
 
 source "${HOME}/.config/zsh/aliases.zsh"
@@ -15,69 +15,68 @@ source "${HOME}/.config/zsh/exports.zsh"
 source "${HOME}/.config/zsh/functions.zsh"
 source "${HOME}/.config/zsh/ssh_agent.zsh"
 
-# Save each command's beginning timestamp and the duration to the history file.
+# Make history searches useful for tracking when commands ran and how long they took.
 setopt extended_history
 
-# Retain unique commands in history by removing older duplicates first when history reaches its size limit.
+# Keep recent commands distinct when the history limit is reached.
 setopt hist_expire_dups_first
 
-# Do not enter command lines into the history list if they are duplicates of the previous event.
+# Keep repeated commands from crowding out useful history.
 setopt hist_ignore_dups
 
-# Ignore commands that start with space.
+# Keep sensitive or one-off commands out of history by prefixing them with a space.
 setopt hist_ignore_space
 
-# Show command with history expansion to user before running it.
+# Catch mistakes in history expansion before a command runs.
 setopt hist_verify
 
-# Share command history data.
+# Keep command history consistent across concurrent terminal sessions.
 setopt share_history
 
-# Use emacs key bindings.
+# Reuse familiar Emacs-style shortcuts while editing commands.
 bindkey -e
 
-# Delete the character behind the cursor.
+# Make Backspace behave consistently across terminal key mappings.
 bindkey '^?' backward-delete-char
 
-# Delete the character in front of the cursor.
+# Make the terminal Delete key remove the character under the cursor.
 bindkey '^[[3~' delete-char
 
 bindkey '^[3;5~' delete-char
 
-# Expand history references before inserting a space.
+# Prevent history shortcuts from running literally in entered commands.
 bindkey ' ' magic-space
 
-# Edit the current command line in the main text editor.
+# Avoid awkward editing of long commands directly in the terminal.
 autoload -U edit-command-line
 zle -N edit-command-line
 bindkey '\C-x\C-e' edit-command-line
 
-# Load the Miniconda shell hooks when `~/.miniconda` is installed.
+# Avoid startup errors on machines without this Miniconda installation.
 if [[ -f "${HOME}/.miniconda/etc/profile.d/conda.sh" ]]
 then
   source "${HOME}/.miniconda/etc/profile.d/conda.sh"
 fi
 
-# Initialize the `pyenv` shims without defining the shell helper function, so
-# the existing `pyenv` alias keeps working as before.
+# Keep the `pyenv` alias usable while exposing its shims to child processes.
 if whence -p pyenv > /dev/null 2>&1
 then
   eval -- "$(command pyenv init --path)" 2> /dev/null
 fi
 
-# Load `virtualenvwrapper.sh` only when it is installed.
+# Avoid startup errors when optional `virtualenvwrapper` is absent.
 if command -v virtualenvwrapper.sh > /dev/null 2>&1
 then
   source -- "$(command -v virtualenvwrapper.sh)"
 fi
 
-# Load the `fzf` key bindings and completion hooks when available.
+# Keep startup working without `fzf` while enabling its shell integration when present.
 if command -v fzf > /dev/null 2>&1
 then
   eval -- "$(command fzf --zsh)"
 fi
 
-# Enable `zoxide` when it is installed.
+# Keep startup working without `zoxide` while enabling directory jumps when present.
 if command -v zoxide > /dev/null 2>&1
 then
   eval -- "$(command zoxide init zsh)"
