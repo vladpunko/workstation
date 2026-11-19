@@ -27,7 +27,7 @@ then
 fi
 
 # Ask for privileges once for all system updates.
-command sudo -- /bin/bash "$0" || update_status=$?
+command sudo -- /bin/bash "$0" || update_status="$?"
 
 # Do not start user updates after an interrupted system update.
 if [[ "${update_status}" -ge 128 ]]
