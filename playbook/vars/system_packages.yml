@@ -74,6 +74,7 @@ required_homebrew_packages:
   - vim
   - vmtouch
   - wget
+  - witr
   - xz # python dependency
   - yt-dlp
   - zlib # python dependency
