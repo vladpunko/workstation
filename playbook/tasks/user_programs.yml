@@ -1,6 +1,6 @@
 ---
 - name: Install user programs
-  # Avoid running downloaded build scripts with administrator privileges.
+  # Keep downloaded install scripts under the user's ownership.
   become: true
   become_user: "{{ user }}"
   tags:
@@ -50,7 +50,7 @@
         loop_var: script
         label: "{{ script | basename }}"
 
-    - name: Install each program from its reviewed revision
+    - name: Install each user program
       ansible.builtin.include_tasks: user_program.yml
       loop: "{{ required_user_programs }}"
       loop_control:
