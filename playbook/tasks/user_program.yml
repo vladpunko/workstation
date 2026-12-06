@@ -17,6 +17,7 @@
       become: true
       become_user: root
       when: not ansible_check_mode
+      changed_when: true
 
     - name: Show the install script in check mode
       ansible.builtin.debug:
