@@ -50,7 +50,7 @@
         loop_var: script
         label: "{{ script | basename }}"
 
-    - name: Install each program from its reviewed revision
+    - name: Install each user program
       ansible.builtin.include_tasks: user_program.yml
       loop: "{{ required_user_programs }}"
       loop_control:
